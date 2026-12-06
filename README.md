@@ -53,3 +53,47 @@ The included 100-row sample dataset is synthetic demonstration data, not real pu
 - Do not include private customer information.
 - Do not auto-publish replies.
 - Have a human verify factual claims, tone, and any promised remedy.
+
+
+## Gemini AI integration
+
+ReviewMate includes an optional Gemini-powered qualitative analysis report. The existing local sentiment and theme classifier still runs without an API key. When configured, Gemini adds an executive summary, customer strengths, pain points, recurring patterns, prioritized improvement actions, and limitations based on the supplied review text.
+
+Gemini receives up to the first 150 reviews from the loaded dataset. The app does not publish replies or contact customers. Reviewers should check AI findings against the original reviews before acting on them.
+
+### Configure Gemini (Windows PowerShell)
+
+1. In the project folder, copy the example environment file:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+2. Open `.env`:
+
+```powershell
+notepad .env
+```
+
+3. Replace the placeholder with your own Gemini API key:
+
+```text
+GEMINI_API_KEY=your_actual_key_here
+GEMINI_MODEL=gemini-2.5-flash
+```
+
+Save and close Notepad. Do not share this key or commit `.env` to GitHub. The `.gitignore` excludes `.env`.
+
+4. Install the updated dependencies:
+
+```powershell
+py -m pip install -r requirements.txt
+```
+
+5. Start the app:
+
+```powershell
+py -m streamlit run app.py
+```
+
+After clicking **Analyze reviews**, use **Generate Gemini insights** to create the AI report. If the key was added while Streamlit was already running, restart the app.
